@@ -1,3 +1,36 @@
-<p>home works!</p>
 
-<a href="/login">Connexion</a>
+<div class="image-input">
+    <input [(ngModel)]="imageInput" class="bg-white px-1 border-0" placeholder="Ajouter une image ..." type="text"/>
+    <button (click)='addImage()' matButton="outlined">Ajouter</button>
+</div>
+
+<div class="categories">
+    @for (cat of categories; track indexCat ; let indexCat = $index) {
+        <div class="category">
+            <div class="header">
+                <span class="">{{cat.header}}</span>
+            </div>
+            <!-- Images-->
+            <div class="content">
+                    @for (imageLink of  cat.content; track indexImg ; let indexImg = $index) {
+                        <div class="image">
+                            @if(indexCat > 0){
+                                <button (click)="rankUp({categoryIndex : indexCat, imageIndex: indexImg })" class="up" ><mat-icon style="font-size: 20px">keyboard_arrow_up</mat-icon></button>
+                            }
+                            <button (click)="removeImage({categoryIndex : indexCat, imageIndex: indexImg })" class="remove"><mat-icon style="font-size: 20px">delete</mat-icon></button>
+                            @if(indexCat< categories.length-1){
+                                <button (click)="rankDown({categoryIndex : indexCat, imageIndex: indexImg })" class="down"><mat-icon style="font-size: 20px">keyboard_arrow_down</mat-icon></button>
+                            }
+                            <img alt="" src="{{imageLink}}">
+                        </div>
+                    }
+            </div>
+        </div>
+    }
+</div>
+
+
+
+
+
+
